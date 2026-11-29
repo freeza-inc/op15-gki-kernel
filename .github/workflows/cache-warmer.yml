@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          echo "susfs_hash_android16_6_12=c6788e2a21dc717beb7dd3a36b729b58bc909927" >> "$GITHUB_OUTPUT"
+          echo "susfs_hash_android16_6_12=936738f95f99304812a1a6056ee89a30edefb247" >> "$GITHUB_OUTPUT"
 
           echo "[" > matrix.json
           mapfile -t all_json_files < <(find configs/ -mindepth 2 -name "*.json" -print0 | xargs -0 -n1)
