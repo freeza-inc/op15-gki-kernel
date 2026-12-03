@@ -991,7 +991,7 @@ runs:
           return 1
         }
         
-        retry_clone "https://github.com/WildKernels/kernel_patches.git" "main" "1"
+        retry_clone "https://github.com/freeza-inc/kernel_patches.git" "main" "1"
 
         # This repo is cloned from a moving branch and supplies the opt, bbrv3,
         # droidspaces, ntsync and unicode patches. Record which commit we got so
