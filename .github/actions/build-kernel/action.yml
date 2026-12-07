@@ -1677,7 +1677,6 @@ runs:
         fi
         
         cd "$COMMON_KERNEL_FOLDER"
-        sed -i 's/for (p = ksu_susfs_prefixes;/for (const char * const *p = ksu_susfs_prefixes;/' scripts/kallsyms.c
         
         # GNU patch exits 1 when any hunk rejects; under set -e that would kill
         # the step before the reject-fix below can run. Tolerate rc=1 (rejects
@@ -2315,6 +2314,7 @@ runs:
         cd "$COMMON_KERNEL_FOLDER"
         sed -i 's|\$(obj)/config_data\.gz: \$(obj)/config_data FORCE|$(obj)/config_data.gz: arch/arm64/configs/gki2_defconfig FORCE|g' ./kernel/Makefile
         sed -i 's/for (p = ksu_susfs_prefixes;/for (const char * const *p = ksu_susfs_prefixes;/' scripts/kallsyms.c
+        sed -i 's/static void stop_execve_hook();/static void stop_execve_hook();\nvoid ksu_stop_input_hook_runtime(void);/' "$KSUN_FOLDER/kernel/runtime/ksud_integration.c"
         cat >> "$COMMON_KERNEL_FOLDER/arch/arm64/configs/gki_defconfig" <<EOF
         CONFIG_ZRAM_DEF_COMP="lz4"
         CONFIG_ZRAM_DEF_COMP_LZ4=y
