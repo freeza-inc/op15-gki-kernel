@@ -1677,6 +1677,7 @@ runs:
         fi
         
         cd "$COMMON_KERNEL_FOLDER"
+        sed -i 's/for (p = ksu_susfs_prefixes;/for (const char * const *p = ksu_susfs_prefixes;/' ./scripts/kallsyms.c
         
         # GNU patch exits 1 when any hunk rejects; under set -e that would kill
         # the step before the reject-fix below can run. Tolerate rc=1 (rejects
