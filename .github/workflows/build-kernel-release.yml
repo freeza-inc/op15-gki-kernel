@@ -140,6 +140,7 @@ on:
 jobs:
   set-op-model:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
       matrix_A16: ${{ steps.set-matrix.outputs.matrix_A16 }}
@@ -693,6 +694,7 @@ jobs:
   prepare_ccache:
     name: Prepare ccache binary (download once)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Download custom ccache once
         run: |
@@ -733,6 +735,7 @@ jobs:
       inputs.workflow_mode == 'Build & Release' &&
       fromJSON(needs.set-op-model.outputs.matrix_A16).include[0] != null
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       LDCACHE_DIR: ${{ github.workspace }}/.ld_cache
@@ -786,6 +789,7 @@ jobs:
   trigger-release:
     needs: [set-op-model, build-A16]
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     if: ${{ always() && inputs.make_release && !cancelled() && (inputs.workflow_mode == 'Release Only' || !failure()) }}
     environment: ${{ github.ref_name == 'main' && 'Production-Release' || '' }}
     env:
