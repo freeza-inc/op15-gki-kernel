@@ -2222,6 +2222,7 @@ runs:
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/kernfs_stackbuf_6.12.patch" || true
               for file in $(find ./kernel -maxdepth 2 -name "*.rej" -exec basename {} .rej \;); do
                 echo "Patching file: $file with fix_$file.patch"
+                rm "./kernel/sched/$file.rej"
                 patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fix_$file.patch"
               done
         
