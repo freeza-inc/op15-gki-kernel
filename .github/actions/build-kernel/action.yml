@@ -2209,8 +2209,8 @@ runs:
         # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/schedutil_6.12_f1b2fa48.patch"
         
         echo "Patching Sultan fair optimizations (fair_$KERNEL_VERSION)"
-        patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12.patch" || true
-        # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12_d40d3f77.patch"
+        # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12.patch" || true
+        patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12_d40d3f77.patch"
         
         echo "Patching cpufreq force schedutil (cpufreq_force_schedutil_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/cpufreq_force_schedutil_6.12.patch" || true
