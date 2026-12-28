@@ -2206,11 +2206,11 @@ runs:
         
         echo "Patching Sultan schedutil optimizations (schedutil_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/schedutil_6.12.patch"
-        patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/schedutil_6.12_f1b2fa48.patch"
+        # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/schedutil_6.12_f1b2fa48.patch"
         
         echo "Patching Sultan fair optimizations (fair_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12.patch"
-        patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12_d40d3f77.patch"
+        # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12_d40d3f77.patch"
         
         echo "Patching cpufreq force schedutil (cpufreq_force_schedutil_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/cpufreq_force_schedutil_6.12.patch"
@@ -2220,6 +2220,10 @@ runs:
         
         echo "Patching Sultan kernfs stack buffer optimization (kernfs_stackbuf_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/kernfs_stackbuf_6.12.patch"
+              for file in $(find ./kernel -maxdepth 2 -name "*.rej" -exec basename {} .rej \;); do
+                echo "Patching file: $file with fix_$file.patch"
+                patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fix_$file.patch"
+              done
         
         # Curated local patches generated cleanly against android16-6.12.69
         # (242e1a07f8782987c579929a20a74c0b26e88608). Only genuine power,
