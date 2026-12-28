@@ -2206,33 +2206,17 @@ runs:
         
         echo "Patching Sultan schedutil optimizations (schedutil_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/schedutil_6.12.patch" || true
-              for file in $(find ./kernel -maxdepth 2 -name "*.rej" -exec basename {} .rej \;); do
-                echo "Patching file: $file with fix_$file.patch"
-                patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fix_$file.patch"
-              done
         # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/schedutil_6.12_f1b2fa48.patch"
         
         echo "Patching Sultan fair optimizations (fair_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12.patch" || true
-              for file in $(find ./kernel -maxdepth 2 -name "*.rej" -exec basename {} .rej \;); do
-                echo "Patching file: $file with fix_$file.patch"
-                patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fix_$file.patch"
-              done
         # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12_d40d3f77.patch"
         
         echo "Patching cpufreq force schedutil (cpufreq_force_schedutil_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/cpufreq_force_schedutil_6.12.patch" || true
-              for file in $(find ./kernel -maxdepth 2 -name "*.rej" -exec basename {} .rej \;); do
-                echo "Patching file: $file with fix_$file.patch"
-                patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fix_$file.patch"
-              done
         
         echo "Patching Sultan RCU unbound optimizations (rcu_unbound_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/rcu_unbound_6.12.patch" || true
-              for file in $(find ./kernel -maxdepth 2 -name "*.rej" -exec basename {} .rej \;); do
-                echo "Patching file: $file with fix_$file.patch"
-                patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fix_$file.patch"
-              done
         
         echo "Patching Sultan kernfs stack buffer optimization (kernfs_stackbuf_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/kernfs_stackbuf_6.12.patch" || true
