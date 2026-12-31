@@ -1657,6 +1657,8 @@ runs:
                     echo " No fix patch found for $file (reject file: $rej_file)"
                   fi
                 done
+                echo "Temporarily Patching sepolicy"
+                patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/next/susfs_fix_patches/$susfs_version/fix_sepolicy.c.patch"
                 echo "Patching Hook Mode"
                 patch -p1 --batch --forward < "$KERNEL_PATCHES_FOLDER/next/susfs_fix_patches/$susfs_version/overwrite_hook_mode.patch"
                 echo "Patching KSU_TOOLKIT Support for SusFS kernel"
