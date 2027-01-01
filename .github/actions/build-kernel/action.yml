@@ -2212,8 +2212,20 @@ runs:
         # patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12.patch" || true
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/fair_6.12_d40d3f77.patch"
         
-        echo "Patching cpufreq force schedutil (cpufreq_force_schedutil_$KERNEL_VERSION)"
-        patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/cpufreq_force_schedutil_6.12.patch" || true
+          # Userspace now: inject sys.boot_completed scaling_governor
+          # writes into KERNEL_SU_RC instead of hooking
+          # store_scaling_governor() in cpufreq.c. boot_completed runs
+          # after the vendor "on boot" governor writes, so a one-shot
+          # write there is enough (performance/powersave policies are
+          # left untouched by apply.sh).
+          # See kernel_patches/common/wild-boot-tweaks/apply.sh.
+          echo "Injecting force-schedutil boot tweaks into init.rc (wild-boot-tweaks:schedutil)"
+          if [ "${{ inputs.ksu_type }}" = "KSU" ]; then
+            KSU_TREE="$KSU_FOLDER"
+          else
+            KSU_TREE="$KSUN_FOLDER"
+          chmod +x "$KERNEL_PATCHES_FOLDER/common/wild-boot-tweaks/apply.sh"
+          "$KERNEL_PATCHES_FOLDER/common/wild-boot-tweaks/apply.sh" "$KSU_TREE" schedutil
         
         echo "Patching Sultan RCU unbound optimizations (rcu_unbound_$KERNEL_VERSION)"
         patch -p1 --forward < "$KERNEL_PATCHES_FOLDER/common/rcu_unbound_6.12.patch" || true
@@ -2532,6 +2544,18 @@ runs:
           echo "CONFIG_MQ_IOSCHED_ADIOS=y" >> "$config"
           echo "CONFIG_MQ_IOSCHED_DEFAULT_ADIOS=y" >> "$config"
         done
+        # MQ_IOSCHED_DEFAULT_ADIOS alone does not survive boot: vendor rc
+        # (/vendor/etc/init/hw/init.qti.kernel.rc "on boot") rewrites every
+        # /sys/block/*/queue/scheduler to bfq. Write adios at
+        # sys.boot_completed via KERNEL_SU_RC injection (usbadb_gate-style).
+        # See kernel_patches/common/wild-boot-tweaks/apply.sh.
+        if [ "${{ inputs.ksu_type }}" = "KSU" ]; then
+          KSU_TREE="$KSU_FOLDER"
+        else
+          KSU_TREE="$KSUN_FOLDER"
+        fi
+        chmod +x "$KERNEL_PATCHES_FOLDER/common/wild-boot-tweaks/apply.sh"
+        "$KERNEL_PATCHES_FOLDER/common/wild-boot-tweaks/apply.sh" "$KSU_TREE" adios
         echo "   ADIOS applied, CONFIG_MQ_IOSCHED_ADIOS=y (default iosched)"
         echo "::endgroup::"
 
