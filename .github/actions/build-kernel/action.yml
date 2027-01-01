@@ -2224,6 +2224,7 @@ runs:
             KSU_TREE="$KSU_FOLDER"
           else
             KSU_TREE="$KSUN_FOLDER"
+          fi
           chmod +x "$KERNEL_PATCHES_FOLDER/common/wild-boot-tweaks/apply.sh"
           "$KERNEL_PATCHES_FOLDER/common/wild-boot-tweaks/apply.sh" "$KSU_TREE" schedutil
         
